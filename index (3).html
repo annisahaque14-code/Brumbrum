@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HBD Kak Dedek Saleha! 🎉</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Swiper JS for Slider -->
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* General Styling */
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #FFF8F0; /* Off-white background */
+            overflow: hidden;
+            position: relative;
+        }
+        .font-display {
+            font-family: 'Fredoka One', cursive;
+        }
+
+        /* Latar Belakang Gelembung Dinamis */
+        #bubble-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        /* Swiper Slider Styling */
+        .swiper-container {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+            z-index: 1; 
+        }
+        .swiper-slide {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            box-sizing: border-box;
+            flex-direction: column;
+        }
+        /* Animasi Pop-in untuk konten slide */
+        .slide-content {
+            max-width: 650px;
+            color: #3d3d3d;
+            opacity: 0;
+            transform: scale(0.7) translateY(20px);
+            transition: opacity 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55), transform 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+        .swiper-slide-active .slide-content {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        /* Navigasi & Paginasi Swiper */
+        :root {
+            --swiper-theme-color: #F87171; /* Warna merah-pink yang ceria */
+        }
+        .swiper-button-next, .swiper-button-prev {
+            transform: scale(0.9);
+            transition: transform 0.2s ease;
+        }
+        .swiper-button-next:hover, .swiper-button-prev:hover {
+            transform: scale(1.1);
+        }
+
+        /* Coretan SVG Lucu */
+        .doodle {
+            position: absolute;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55) 0.3s;
+        }
+        .swiper-slide-active .doodle {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Tombol Perayaan */
+        #confetti-button {
+            background-color: #60A5FA; /* Biru cerah */
+            box-shadow: 0 4px 0 #3B82F6;
+            transition: all 0.1s ease-in-out;
+        }
+        #confetti-button:active {
+            transform: translateY(4px);
+            box-shadow: 0 0px 0 #3B82F6;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="bubble-canvas"></canvas>
+
+    <!-- Swiper -->
+    <div class="swiper-container">
+        <div class="swiper-wrapper">
+            <!-- Slide 1: Judul -->
+            <div class="swiper-slide">
+                <div class="slide-content relative">
+                    <h2 class="font-display text-4xl md:text-5xl text-red-400 mb-2">Happy Birthday!</h2>
+                    <h1 class="font-display text-5xl md:text-7xl text-blue-400 drop-shadow-sm">
+                        Kak Dedek Saleha
+                    </h1>
+                    <p class="text-3xl md:text-4xl font-bold mt-4 text-yellow-500">
+                        Ke - 20 🥳
+                    </p>
+                    <p class="mt-8 text-lg text-gray-500 animate-bounce">Geser yuk! &rarr;</p>
+                    <!-- Doodle -->
+                     <div class="doodle w-16 h-16 top-0 -right-16 -rotate-12">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M50 0 L61.2 34.5 L97.6 34.5 L68.2 55.9 L79.4 90.5 L50 69.1 L20.6 90.5 L31.8 55.9 L2.4 34.5 L38.8 34.5 Z" fill="#FFD700"/></svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2: Perjalanan -->
+            <div class="swiper-slide">
+                <div class="slide-content p-8 bg-white/70 rounded-2xl shadow-lg backdrop-blur-sm">
+                    <p class="text-xl md:text-2xl leading-relaxed">
+                        Dua puluh tahun bukan angka kecil. Itu adalah perjalanan panjang—jejak tawa, air mata, jatuh, bangun, dan semua hal yang diam-diam membentuk siapa kamu hari ini.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Slide 3: Kebanggaan -->
+            <div class="swiper-slide">
+                 <div class="slide-content p-8 bg-white/70 rounded-2xl shadow-lg backdrop-blur-sm">
+                    <p class="text-xl md:text-2xl leading-relaxed">
+                        Aku bangga melihatmu tumbuh sejauh ini. Dari langkah yang kadang goyah, kamu belajar berdiri tegak. Dari luka yang kadang perih, kamu belajar menjadi lebih kuat. 💪
+                    </p>
+                </div>
+            </div>
+
+            <!-- Slide 4: Babak Baru -->
+            <div class="swiper-slide">
+                <div class="slide-content p-8 bg-white/70 rounded-2xl shadow-lg backdrop-blur-sm">
+                    <p class="text-xl md:text-2xl leading-relaxed">
+                        Usia 20 adalah pintu, tempat masa remaja perlahan pamit dan dewasa mulai menyapa. Jalan ke depan mungkin lebih rumit, tapi aku percaya kamu punya hati yang besar & jiwa yang kuat! ✨
+                    </p>
+                </div>
+            </div>
+
+            <!-- Slide 5: Doa -->
+            <div class="swiper-slide">
+                <div class="slide-content p-8 bg-white/70 rounded-2xl shadow-lg backdrop-blur-sm border-t-4 border-red-400">
+                    <p class="text-xl md:text-2xl leading-relaxed">
+                        Doaku sederhana: semoga kamu tetap jadi versi terbaik dari dirimu, rendah hati, sabar, & selalu ingat ada yang bangga padamu! ❤️
+                    </p>
+                </div>
+            </div>
+
+            <!-- Slide 6: Penutup & Perayaan -->
+            <div class="swiper-slide">
+                <div class="slide-content">
+                    <h2 class="font-display text-4xl md:text-5xl text-blue-400 mb-4">
+                        Welcome to 20!
+                    </h2>
+                    <p class="text-lg md:text-xl mb-8">
+                        Semoga tahun ini jadi halaman paling seru yang akan kamu kenang selamanya!
+                    </p>
+                    <button id="confetti-button" class="text-white font-bold py-3 px-8 rounded-full text-xl font-display">
+                        LETS CELEBRATE!
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Add Pagination -->
+        <div class="swiper-pagination"></div>
+        <!-- Add Navigation -->
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Inisialisasi Swiper
+            const swiper = new Swiper('.swiper-container', {
+                effect: 'slide',
+                grabCursor: true,
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                },
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev',
+                },
+                keyboard: {
+                    enabled: true,
+                },
+            });
+
+            // Skrip Latar Belakang Gelembung Dinamis
+            const canvas = document.getElementById('bubble-canvas');
+            const ctx = canvas.getContext('2d');
+            let bubbles = [];
+            const colors = ['#F87171', '#60A5FA', '#34D399', '#FBBF24'];
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            class Bubble {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = canvas.height + Math.random() * 100;
+                    this.radius = Math.random() * 15 + 5;
+                    this.speed = Math.random() * 2 + 1;
+                    this.color = colors[Math.floor(Math.random() * colors.length)];
+                    this.wave = Math.random() * 10 - 5;
+                }
+
+                update() {
+                    this.y -= this.speed;
+                    this.x += Math.sin(this.y / 50) * this.wave;
+
+                    if (this.y < -this.radius) {
+                        this.y = canvas.height + this.radius;
+                        this.x = Math.random() * canvas.width;
+                    }
+                }
+
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color + '80'; // semi-transparent
+                    ctx.fill();
+                }
+            }
+
+            function initBubbles() {
+                const bubbleCount = window.innerWidth > 768 ? 40 : 20;
+                for (let i = 0; i < bubbleCount; i++) {
+                    bubbles.push(new Bubble());
+                }
+            }
+
+            function animateBubbles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                bubbles.forEach(bubble => {
+                    bubble.update();
+                    bubble.draw();
+                });
+                requestAnimationFrame(animateBubbles);
+            }
+            initBubbles();
+            animateBubbles();
+            
+            // Skrip Tombol Konfeti
+            const confettiButton = document.getElementById('confetti-button');
+            const confettiColors = ['#F87171', '#60A5FA', '#34D399', '#FBBF24', '#A78BFA', '#F472B6'];
+
+            confettiButton.addEventListener('click', () => {
+                for (let i = 0; i < 200; i++) {
+                    createConfetti(i);
+                }
+            });
+
+            function createConfetti(i) {
+                const confetto = document.createElement('div');
+                confetto.style.position = 'fixed';
+                confetto.style.left = '50%';
+                confetto.style.top = '50%';
+                confetto.style.width = `${Math.random() * 15 + 5}px`;
+                confetto.style.height = `${Math.random() * 10 + 5}px`;
+                confetto.style.backgroundColor = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+                confetto.style.opacity = '0.9';
+                confetto.style.zIndex = '9999';
+                confetto.style.transform = `translate(-50%, -50%) rotate(${Math.random() * 360}deg)`;
+                
+                document.body.appendChild(confetto);
+
+                const angle = (i / 200) * 360;
+                const velocity = Math.random() * 100 + 50;
+                const gravity = 0.5;
+                let vx = Math.cos(angle * Math.PI / 180) * velocity;
+                let vy = Math.sin(angle * Math.PI / 180) * velocity;
+                let x = window.innerWidth / 2;
+                let y = window.innerHeight / 2;
+                let rot = Math.random() * 360;
+                let rotSpeed = Math.random() * 10 - 5;
+
+                function animateConfetto() {
+                    x += vx / 10;
+                    y += vy / 10;
+                    vy += gravity;
+                    rot += rotSpeed;
+                    
+                    confetto.style.left = `${x}px`;
+                    confetto.style.top = `${y}px`;
+                    confetto.style.transform = `rotate(${rot}deg)`;
+
+                    if (y < window.innerHeight) {
+                        requestAnimationFrame(animateConfetto);
+                    } else {
+                        confetto.remove();
+                    }
+                }
+
+                animateConfetto();
+            }
+        });
+    </script>
+</body>
+</html>
